@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | transducer</title>
+  <meta name="description" content="Generate Markdown documentation from OpenAPI specifications.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">transducer</a>
+    <a href="https://github.com/ydah/transducer">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#usage">Usage</a>
+<a class="sub" href="#usage-1">Command Line</a>
+<a class="sub" href="#usage-2">Programmatic Usage</a>
+<a href="#output-format">Output Format</a>
+<a class="sub" href="#output-format-1">Example Output</a>
+<a href="#supported-openapi-versions">Supported OpenAPI Versions</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/transducer#readme">transducer README on main</a>. Check the <a href="https://rubygems.org/gems/transducer">published version</a> for release availability.</p>
+<h2 id="usage">Usage</h2>
+<h3 id="usage-1">Command Line</h3>
+<p>Generate Markdown documentation from an OpenAPI specification:</p>
+<pre><code class="language-bash">$ transducer generate input.yaml -o output.md
+</code></pre>
+<p>Options:</p>
+<ul>
+<li><code>-o, --output</code>: Output file path (default: <code>docs/openapi.md</code>)</li>
+<li><code>-t, --template</code>: Custom ERB template file path</li>
+</ul>
+<h4>Using Custom Templates</h4>
+<p>You can customize the output format using ERB templates:</p>
+<pre><code class="language-bash">$ transducer generate input.yaml --template=custom.md.erb --output=api.md
+</code></pre>
+<p>Template variables available:</p>
+<ul>
+<li><code>data</code>: Parsed OpenAPI specification hash</li>
+<li><code>formatter</code>: Formatter instance for formatting endpoints, parameters, schemas, etc.</li>
+</ul>
+<p>Example custom template:</p>
+<pre><code class="language-erb"># &lt;%= data['info']['title'] %&gt;
+
+&lt;% data['paths']&amp;.each do |path, methods| %&gt;
+  &lt;% methods.each do |method, details| %&gt;
+### &lt;%= method.upcase %&gt; &lt;%= path %&gt;
+&lt;%= formatter.format_endpoint(path, method, details) %&gt;
+  &lt;% end %&gt;
+&lt;% end %&gt;
+</code></pre>
+<p>Display version information:</p>
+<pre><code class="language-bash">$ transducer version
+</code></pre>
+<p>Display help:</p>
+<pre><code class="language-bash">$ transducer help
+$ transducer help generate
+</code></pre>
+<h3 id="usage-2">Programmatic Usage</h3>
+<p>You can also use Transducer programmatically in your Ruby code:</p>
+<pre><code class="language-ruby">require 'transducer'
+
+# Parse OpenAPI specification
+parser = Transducer::Parser.new('path/to/openapi.yaml')
+data = parser.parse
+
+# Generate Markdown with default template
+generator = Transducer::Generator.new(data)
+markdown = generator.generate
+
+# Or use a custom template
+generator = Transducer::Generator.new(data, template_path: 'custom.md.erb')
+markdown = generator.generate
+
+# Write to file
+generator.to_file('output.md')
+</code></pre>
+<h2 id="output-format">Output Format</h2>
+<p>The generated Markdown documentation includes:</p>
+<ul>
+<li>API Title and Description: From the <code>info</code> section</li>
+<li>Version and Base URL: API version and server URL</li>
+<li>Table of Contents: Automatically generated with links to all sections</li>
+<li>Endpoints: All API endpoints with:
+<ul>
+<li>HTTP method and path</li>
+<li>Description</li>
+<li>Parameters (path, query, header)</li>
+<li>Request body schema and examples</li>
+<li>Response codes with schemas and examples</li>
+</ul>
+</li>
+<li>Schemas: Component schemas with:
+<ul>
+<li>Type information</li>
+<li>Property descriptions</li>
+<li>Required fields</li>
+<li>Examples</li>
+</ul>
+</li>
+</ul>
+<h3 id="output-format-1">Example Output</h3>
+<pre><code class="language-markdown"># Simple API
+
+A simple API for testing
+
+| | |
+|---|---|
+| Version | 1.0.0 |
+| Base URL | https://api.example.com/v1 |
+
+## Table of Contents
+
+- [Endpoints](#endpoints)
+  - [GET /users](#get-users)
+  - [POST /users](#post-users)
+- [Schemas](#schemas)
+  - [User](#user)
+
+## Endpoints
+
+### GET /users
+
+Returns a list of all users
+
+**Parameters**:
+
+| Name | Location | Type | Required | Description |
+|------|----------|------|----------|-------------|
+| limit | query | integer | No | Maximum number of users to return |
+
+**Responses**:
+
+#### 200 OK
+
+Successful response
+...
+</code></pre>
+<h2 id="supported-openapi-versions">Supported OpenAPI Versions</h2>
+<ul>
+<li>OpenAPI 3.0.x</li>
+<li>OpenAPI 3.1.x</li>
+</ul>
+<p>OpenAPI 2.0 (Swagger) is not currently supported.</p>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/transducer">RubyGems</a>
+  <a href="https://github.com/ydah/transducer#readme">README</a>
+  <a href="https://github.com/ydah/transducer/issues">Issues</a>
+</footer>
+</body>
+</html>
