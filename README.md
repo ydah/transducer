@@ -1,4 +1,26 @@
+<div align="center">
+
 # Transducer
+
+<p align="center">
+  <a href="https://rubygems.org/gems/transducer"><img src="https://img.shields.io/gem/v/transducer?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
+  <a href="https://rubygems.org/gems/transducer"><img src="https://img.shields.io/gem/dt/transducer?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
+  <a href="transducer.gemspec"><img src="https://img.shields.io/badge/Ruby-3.0%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 3.0.0"></a>
+  <a href="https://github.com/ydah/transducer/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/transducer/ci.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ydah/transducer/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/transducer/codeql.yml?style=flat-square&amp;branch=main&amp;label=CodeQL" alt="CodeQL status"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-history-626b80?style=flat-square" alt="Changelog"></a>
+  <a href="https://github.com/ydah/transducer/issues"><img src="https://img.shields.io/github/issues/ydah/transducer?style=flat-square&amp;label=issues" alt="Open issues"></a>
+</p>
+
+<p align="center">
+  <a href="#installation">Installation</a> · <a href="#usage">Usage</a> · <a href="#development">Development</a> · <a href="#contributing">Contributing</a> · <a href="#license">License</a>
+</p>
+
+</div>
 
 Generate Markdown documentation from OpenAPI specifications.
 
